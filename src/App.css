@@ -1426,6 +1426,11 @@
   object-fit: cover;
 }
 
+.public-project-image {
+  object-fit: contain;
+  background: var(--color-ivory);
+}
+
 .public-project-no-media,
 .public-media-unavailable {
   display: flex;

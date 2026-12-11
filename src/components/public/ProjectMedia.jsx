@@ -441,7 +441,7 @@ function ProjectMedia({
     return (
       <img
         key={signedUrl}
-        className="public-project-media"
+        className="public-project-media public-project-image"
         src={signedUrl}
         alt={media.alt_text || `${projectTitle} project image`}
         loading="lazy"
