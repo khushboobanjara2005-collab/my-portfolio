@@ -41,6 +41,12 @@ function WorkPage() {
       ['uploaded_video', 'youtube', 'instagram'].includes(media.media_type)
     ))
   )), [projects])
+  const graphicDesignProjects = useMemo(() => projects.filter((project) => (
+    !project.project_media?.some((media) => (
+      ['uploaded_video', 'youtube', 'instagram'].includes(media.media_type)
+    ))
+    && project.project_media?.some((media) => media.media_type === 'uploaded_image')
+  )), [projects])
   const featuredProject = useMemo(
     () => videoProjects.find((project) => project.is_featured) ?? null,
     [videoProjects],
@@ -87,8 +93,8 @@ function WorkPage() {
               Try again
             </button>
           </div>
-        ) : videoProjects.length === 0 ? (
-          <p className="public-work-feedback">There are no published video projects yet. Please check back soon.</p>
+        ) : videoProjects.length === 0 && graphicDesignProjects.length === 0 ? (
+          <p className="public-work-feedback">There are no published projects yet. Please check back soon.</p>
         ) : (
           <>
             {featuredProject && (() => {
@@ -132,18 +138,40 @@ function WorkPage() {
             })()}
 
             {videoProjects.length > 0 && (
-              <div className="video-projects-grid-heading">
-                <p className="eyebrow"><span className="eyebrow-rule" />Video projects</p>
-                <span>{videoProjects.length} {videoProjects.length === 1 ? 'project' : 'projects'}</span>
-              </div>
+              <>
+                <div className="video-projects-grid-heading">
+                  <p className="eyebrow"><span className="eyebrow-rule" />Video projects</p>
+                  <span>{videoProjects.length} {videoProjects.length === 1 ? 'project' : 'projects'}</span>
+                </div>
+                <div className="public-project-grid">
+                  {videoProjects.map((project) => (
+                    <Reveal key={project.id}>
+                      <ProjectCard project={project} />
+                    </Reveal>
+                  ))}
+                </div>
+              </>
             )}
-            <div className="public-project-grid">
-              {videoProjects.map((project) => (
-                <Reveal key={project.id}>
-                  <ProjectCard project={project} />
-                </Reveal>
-              ))}
-            </div>
+
+            {graphicDesignProjects.length > 0 && (
+              <>
+                <div className="video-projects-grid-heading">
+                  <p className="eyebrow"><span className="eyebrow-rule" />Graphic design projects</p>
+                  <span>
+                    {graphicDesignProjects.length}
+                    {' '}
+                    {graphicDesignProjects.length === 1 ? 'project' : 'projects'}
+                  </span>
+                </div>
+                <div className="public-project-grid">
+                  {graphicDesignProjects.map((project) => (
+                    <Reveal key={project.id}>
+                      <ProjectCard project={project} />
+                    </Reveal>
+                  ))}
+                </div>
+              </>
+            )}
           </>
         )}
       </section>

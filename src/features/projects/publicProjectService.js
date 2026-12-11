@@ -219,11 +219,7 @@ export async function listPublishedProjects() {
       throw error
     }
 
-    const projects = data.map((project) => ({
-      ...project,
-      project_media: [...(project.project_media ?? [])]
-        .sort((left, right) => left.display_order - right.display_order),
-    }))
+    const projects = await Promise.all(data.map(addSignedMedia))
     publishedProjectsCache = projects
     publishedProjectsCacheExpiresAt = Date.now() + PUBLISHED_PROJECT_CACHE_TTL_MS
     return projects
